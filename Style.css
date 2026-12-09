@@ -1,0 +1,563 @@
+/* RESET BÁSICO E CONFIGURAÇÕES GLOBAIS */
+/* O asterisco (*) é o seletor universal: aplica as regras a TODOS os elementos do HTML. */
+* {
+    /* margin: 0 -> "margin" é o espaço EXTERNO à volta do elemento; 0 remove margens padrão do navegador. */
+    margin: 0;
+
+    /* padding: 0 -> "padding" é o espaço INTERNO entre a borda do elemento e o seu conteúdo; 0 remove espaçamentos internos padrão. */
+    padding: 0;
+
+    /* box-sizing: border-box -> Faz com que "width" e "height" incluam o "padding" e a "border" (borda), evitando que o elemento cresça além do previsto e estoure a tela. */
+    box-sizing: border-box;
+
+    /* font-family -> Define a ordem de preferência das fontes; se não houver 'Segoe UI', tenta 'Tahoma', 'Geneva', 'Verdana' ou uma fonte 'sans-serif' (sem serifas) do sistema. */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* "body" seleciona a tag <body> do HTML (toda a área visível da página). */
+body {
+    /* background-color: #f9f9f9 -> Cor de fundo em hexadecimal (#RRGGBB); #f9f9f9 é um cinza muito claro. */
+    background-color: #f9f9f9;
+
+    /* color: #333 -> Cor do TEXTO (forma curta de #333333, um cinza escuro). */
+    color: #333;
+
+    /* line-height: 1.6 -> Altura da linha (1,6 vezes o tamanho da fonte atual), dando espaçamento vertical entre linhas. */
+    line-height: 1.6;
+}
+
+/* CABEÇALHO FIXO */
+/* "header" seleciona a tag <header> do HTML (o topo do site). */
+header {
+    /* background-color: #ffffff -> Fundo branco sólido. */
+    background-color: #ffffff;
+
+    /* display: flex -> Ativa o Flexbox para alinhar e distribuir os elementos filhos em linha ou coluna. */
+    display: flex;
+
+    /* justify-content: space-between -> No Flexbox, distribui os filhos no eixo principal (horizontal): primeiro no início, último no fim e espaço entre eles. */
+    justify-content: space-between;
+
+    /* align-items: center -> No Flexbox, centraliza os filhos verticalmente no eixo transversal. */
+    align-items: center;
+
+    /* padding: 20px 50px -> Espaçamento interno: 20px em cima e embaixo (pixels fixos); 50px nas laterais esquerda e direita. */
+    padding: 20px 50px;
+
+    /* box-shadow: 0 2px 5px rgba(0,0,0,0.05) -> Sombra externa: 0px horizontal, 2px vertical para baixo, 5px de desfoque, cor preta (0,0,0) com 5% de opacidade (0.05). */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+
+    /* position: sticky -> Mantém o comportamento normal até chegar à posição definida (top: 0), prendendo o elemento ao rolar a página. */
+    position: sticky;
+
+    /* top: 0 -> Define o ponto de fixação a 0px do topo da janela. */
+    top: 0;
+
+    /* z-index: 100 -> Define a ordem de empilhamento (camada) para ficar acima de outros elementos ao rolar. */
+    z-index: 100;
+}
+
+/* ".logo" seleciona elementos com class="logo". */
+.logo {
+    /* font-size: 24px -> Tamanho da fonte em 24 pixels. */
+    font-size: 24px;
+
+    /* font-weight: bold -> Deixa o texto em negrito. */
+    font-weight: bold;
+
+    /* color: #111 -> Cor quase preta (#111111). */
+    color: #111;
+
+    /* letter-spacing: 1px -> Adiciona 1 pixel de espaço extra entre cada letra. */
+    letter-spacing: 1px;
+}
+
+/* "nav a" seleciona apenas os links <a> que estão DENTRO de <nav>. */
+nav a {
+    /* text-decoration: none -> Remove decorações padrão dos links, como o sublinhado. */
+    text-decoration: none;
+
+    /* color: #555 -> Cor cinza médio (#555555) para os links. */
+    color: #555;
+
+    /* margin-left: 25px -> Margem externa de 25px apenas à ESQUERDA de cada link para separar os itens do menu. */
+    margin-left: 25px;
+
+    /* font-weight: 500 -> Espessura média da fonte (entre normal 400 e negrito 700). */
+    font-weight: 500;
+
+    /* transition: color 0.3s -> Faz a mudança da propriedade "color" ocorrer suavemente em 0,3 segundos. */
+    transition: color 0.3s;
+}
+
+/* "nav a:hover" aplica-se quando o cursor passa por cima do link (ou em interações equivalentes). */
+nav a:hover {
+    /* color: #151415 -> Altera a cor do link quando o :hover está ativo. */
+    color: #151415;
+}
+
+/* SEÇÃO HERO (DESTAQUE) */
+/* ".hero" seleciona elementos com class="hero". */
+.hero {
+    /* background -> Propriedade resumida (shorthand) que reúne várias definições de fundo:
+       - linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)) cria uma camada escura semitransparente (50% de preto) sobre a imagem;
+       - url('...') carrega a imagem de fundo;
+       - no-repeat impede repetição da imagem;
+       - center center centraliza na horizontal e na vertical;
+       - / cover cobre toda a área mantendo a proporção e cortando excessos se necessário. */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+
+    /* color: white -> Texto branco. */
+    color: white;
+
+    /* text-align: center -> Centraliza o texto horizontalmente. */
+    text-align: center;
+
+    /* padding: 120px 20px -> 120px de espaçamento interno em cima/baixo e 20px nas laterais. */
+    padding: 120px 20px;
+}
+
+/* ".hero h1" seleciona a tag <h1> dentro de .hero. */
+.hero h1 {
+    /* font-size: 48px -> Tamanho de fonte de 48 pixels. */
+    font-size: 48px;
+
+    /* margin-bottom: 15px -> 15px de margem externa ABAIXO do <h1>. */
+    margin-bottom: 15px;
+}
+
+/* ".hero p" seleciona a tag <p> dentro de .hero. */
+.hero p {
+    /* font-size: 18px -> Tamanho de fonte de 18 pixels. */
+    font-size: 18px;
+
+    /* margin-bottom: 25px -> 25px de margem externa ABAIXO do parágrafo. */
+    margin-bottom: 25px;
+}
+
+/* ".btn" seleciona elementos com class="btn". */
+.btn {
+    /* display: inline-block -> Mantém o elemento na linha junto ao conteúdo, mas permite definir padding, margin e comportamento de caixa. */
+    display: inline-block;
+
+    /* background-color: #fff -> Fundo branco (#ffffff). */
+    background-color: #fff;
+
+    /* color: #111 -> Texto quase preto. */
+    color: #111;
+
+    /* padding: 12px 30px -> 12px de preenchimento interno vertical e 30px horizontal. */
+    padding: 12px 30px;
+
+    /* text-decoration: none -> Remove o sublinhado. */
+    text-decoration: none;
+
+    /* font-weight: bold -> Texto em negrito. */
+    font-weight: bold;
+
+    /* border-radius: 4px -> Arredonda os cantos em 4 pixels. */
+    border-radius: 4px;
+
+    /* transition: background 0.3s, transform 0.2s -> Suaviza alterações de fundo (0,3s) e transformação (0,2s). */
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* ".btn:hover" aplica-se ao passar o cursor sobre .btn. */
+.btn:hover {
+    /* background-color: #e0e0e0 -> Muda o fundo para cinza claro no estado :hover. */
+    background-color: #e0e0e0;
+
+    /* transform: translateY(-2px) -> Desloca o elemento 2 pixels para CIMA no eixo vertical Y. */
+    transform: translateY(-2px);
+}
+
+/* SEÇÃO DE PRODUTOS */
+/* ".products-section" seleciona elementos com class="products-section". */
+.products-section {
+    /* padding: 80px 20px -> 80px de espaçamento interno vertical e 20px horizontal. */
+    padding: 80px 20px;
+
+    /* max-width: 1200px -> Define a largura máxima em 1200 pixels. */
+    max-width: 1200px;
+
+    /* margin: 0 auto -> 0 de margem em cima/baixo e "auto" nas laterais, centralizando horizontalmente o bloco com largura limitada. */
+    margin: 0 auto;
+
+    /* text-align: center -> Centraliza o conteúdo textual dentro da seção. */
+    text-align: center;
+}
+
+/* ".products-section h2" seleciona a tag <h2> dentro de .products-section. */
+.products-section h2 {
+    /* font-size: 32px -> Tamanho de fonte de 32 pixels. */
+    font-size: 32px;
+
+    /* margin-bottom: 40px -> 40px de margem externa ABAIXO do <h2>. */
+    margin-bottom: 40px;
+
+    /* color: #111 -> Cor quase preta. */
+    color: #111;
+}
+
+/* GRADE RESPONSIVA COM CSS GRID */
+/* ".product-grid" seleciona elementos com class="product-grid". */
+.product-grid {
+    /* display: grid -> Ativa o CSS Grid para organizar elementos em linhas e colunas. */
+    display: grid;
+
+    /* grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) -> Cria colunas automáticas: auto-fit encaixa quantas colunas couberem na largura disponível e minmax(280px, 1fr) define mínimo de 280px e máximo de 1 fração (1fr) do espaço livre. */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+    /* gap: 30px -> Define 30px de espaço entre linhas e entre colunas da grade. */
+    gap: 30px;
+}
+
+/* CARTÃO DE CADA PRODUTO */
+/* ".product-card" seleciona elementos com class="product-card". */
+.product-card {
+    /* background: white -> Fundo branco. */
+    background: white;
+
+    /* border-radius: 8px -> Cantos arredondados de 8 pixels. */
+    border-radius: 8px;
+
+    /* overflow: hidden -> Oculta/corta conteúdos (como partes de imagem) que ultrapassem os limites ou cantos arredondados da caixa. */
+    overflow: hidden;
+
+    /* box-shadow: 0 4px 10px rgba(0,0,0,0.05) -> Sombra: 0px horizontal, 4px vertical, 10px de desfoque, preto com 5% de opacidade. */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+    /* padding-bottom: 20px -> 20px de espaçamento interno apenas na parte de BAIXO do cartão. */
+    padding-bottom: 20px;
+
+    /* transition: transform 0.3s, box-shadow 0.3s -> Suaviza transições de transformação (0,3s) e sombra (0,3s). */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* ".product-card:hover" aplica-se ao passar o cursor sobre .product-card. */
+.product-card:hover {
+    /* transform: translateY(-5px) -> Move o cartão 5 pixels para CIMA no eixo Y. */
+    transform: translateY(-5px);
+
+    /* box-shadow: 0 10px 20px rgba(0,0,0,0.1) -> Sombra com 0px horizontal, 10px vertical, 20px de desfoque e 10% de opacidade (0.1). */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ".product-card img" seleciona imagens <img> dentro de .product-card. */
+.product-card img {
+    /* width: 100% -> Ocupa 100% da largura disponível dentro de .product-card. */
+    width: 100%;
+
+    /* height: 320px -> Altura fixa de 320 pixels. */
+    height: 320px;
+
+    /* object-fit: cover -> Preenche a caixa mantendo a proporção da imagem e cortando o que sobrar sem distorcer. */
+    object-fit: cover;
+}
+
+/* ".product-card h3" seleciona o título <h3> dentro de .product-card. */
+.product-card h3 {
+    /* font-size: 20px -> Tamanho de fonte de 20 pixels. */
+    font-size: 20px;
+
+    /* margin: 15px 0 8px -> Três valores de margem externa: 15px em CIMA, 0 nas LATERAIS (esquerda/direita) e 8px em BAIXO. */
+    margin: 15px 0 8px;
+
+    /* color: #222 -> Cinza bem escuro (#222222). */
+    color: #222;
+}
+
+/* ".preço" seleciona elementos com class="preço". */
+.preço {
+    /* font-size: 18px -> Tamanho de fonte de 18 pixels. */
+    font-size: 18px;
+
+    /* color: #27ae60 -> Cor verde em hexadecimal. */
+    color: #27ae60;
+
+    /* font-weight: bold -> Texto em negrito. */
+    font-weight: bold;
+
+    /* margin-bottom: 15px -> 15px de margem externa ABAIXO do elemento. */
+    margin-bottom: 15px;
+}
+
+/* ".product-card button" seleciona botões <button> dentro de .product-card. */
+.product-card button {
+    /* background-color: #111 -> Fundo quase preto. */
+    background-color: #111;
+
+    /* color: white -> Texto branco. */
+    color: white;
+
+    /* border: none -> Remove a borda padrão do botão. */
+    border: none;
+
+    /* padding: 10px 24px -> 10px de preenchimento interno vertical e 24px horizontal. */
+    padding: 10px 24px;
+
+    /* font-size: 15px -> Tamanho de fonte de 15 pixels. */
+    font-size: 15px;
+
+    /* border-radius: 4px -> Cantos arredondados de 4 pixels. */
+    border-radius: 4px;
+
+    /* cursor: pointer -> Exibe o ponteiro de clique ("mãozinha") ao passar o cursor. */
+    cursor: pointer;
+
+    /* transition: background 0.3s -> Suaviza a transição de fundo em 0,3 segundos. */
+    transition: background 0.3s;
+}
+
+/* ".product-card button:hover" aplica-se ao passar o cursor sobre o botão dentro de .product-card. */
+.product-card button:hover {
+    /* background-color: #333 -> Altera o fundo para cinza escuro no estado :hover. */
+    background-color: #333;
+}
+
+/* RODAPÉ */
+/* "footer" seleciona a tag <footer> do HTML (rodapé). */
+footer {
+    /* background-color: #111 -> Fundo quase preto. */
+    background-color: #111;
+
+    /* color: white -> Texto branco. */
+    color: white;
+
+    /* text-align: center -> Centraliza o texto do rodapé. */
+    text-align: center;
+
+    /* padding: 25px -> 25px de espaçamento interno em todos os quatro lados. */
+    padding: 25px;
+
+    /* margin-top: 60px -> 60px de margem externa ACIMA do rodapé. */
+    margin-top: 60px;
+
+    /* font-size: 14px -> Tamanho de fonte de 14 pixels. */
+    font-size: 14px;
+}/* ESTILOS DA PÁGINA DEDICADA DA MARCA LITTLE */
+
+/* Banner do topo da página Sobre */
+/* ".brand-hero" seleciona elementos com class="brand-hero". */
+.brand-hero {
+    /* background-color: #111 -> Fundo quase preto. */
+    background-color: #111;
+
+    /* color: #fff -> Texto branco. */
+    color: #fff;
+
+    /* text-align: center -> Centraliza o texto horizontalmente. */
+    text-align: center;
+
+    /* padding: 80px 20px -> 80px de espaçamento interno vertical e 20px horizontal. */
+    padding: 80px 20px;
+}
+
+/* ".brand-hero h1" seleciona o <h1> dentro de .brand-hero. */
+.brand-hero h1 {
+    /* font-size: 40px -> Tamanho de fonte de 40 pixels. */
+    font-size: 40px;
+
+    /* margin-bottom: 10px -> 10px de margem externa ABAIXO do <h1>. */
+    margin-bottom: 10px;
+}
+
+/* ".brand-hero p" seleciona o <p> dentro de .brand-hero. */
+.brand-hero p {
+    /* font-size: 18px -> Tamanho de fonte de 18 pixels. */
+    font-size: 18px;
+
+    /* color: #ccc -> Cinza claro (#cccccc). */
+    color: #ccc;
+}
+
+/* Estrutura principal */
+/* ".brand-details" seleciona elementos com class="brand-details". */
+.brand-details {
+    /* max-width: 1100px -> Largura máxima de 1100 pixels. */
+    max-width: 1100px;
+
+    /* margin: 0 auto -> 0 em cima/baixo e "auto" nas laterais para centralizar o bloco horizontalmente. */
+    margin: 0 auto;
+
+    /* padding: 60px 20px -> 60px de espaçamento interno vertical e 20px horizontal. */
+    padding: 60px 20px;
+}
+
+/* ".brand-container" seleciona elementos com class="brand-container". */
+.brand-container {
+    /* display: flex -> Ativa o Flexbox para organizar os filhos. */
+    display: flex;
+
+    /* align-items: center -> Centraliza os filhos verticalmente. */
+    align-items: center;
+
+    /* gap: 50px -> 50px de espaço entre os elementos flexíveis. */
+    gap: 50px;
+
+    /* margin-bottom: 60px -> 60px de margem externa ABAIXO do contêiner. */
+    margin-bottom: 60px;
+}
+
+/* ".brand-text" seleciona elementos com class="brand-text". */
+.brand-text {
+    /* flex: 1 -> Permite crescer/encolher proporcionalmente no Flexbox para ocupar o espaço disponível. */
+    flex: 1;
+}
+
+/* ".brand-text h2" seleciona o <h2> dentro de .brand-text. */
+.brand-text h2 {
+    /* font-size: 30px -> Tamanho de fonte de 30 pixels. */
+    font-size: 30px;
+
+    /* margin-bottom: 20px -> 20px de margem externa ABAIXO do <h2>. */
+    margin-bottom: 20px;
+
+    /* color: #111 -> Cor quase preta. */
+    color: #111;
+}
+
+/* ".brand-text p" seleciona os parágrafos <p> dentro de .brand-text. */
+.brand-text p {
+    /* color: #555 -> Cinza médio. */
+    color: #555;
+
+    /* line-height: 1.7 -> Altura de linha de 1,7 vezes o tamanho da fonte. */
+    line-height: 1.7;
+
+    /* margin-bottom: 15px -> 15px de margem externa ABAIXO de cada parágrafo. */
+    margin-bottom: 15px;
+
+    /* font-size: 16px -> Tamanho de fonte de 16 pixels. */
+    font-size: 16px;
+}
+
+/* ".brand-image" seleciona elementos com class="brand-image". */
+.brand-image {
+    /* flex: 1 -> Ocupa espaço flexível proporcional no contêiner Flexbox. */
+    flex: 1;
+}
+
+/* ".brand-image img" seleciona imagens <img> dentro de .brand-image. */
+.brand-image img {
+    /* width: 100% -> Largura de 100% em relação ao contêiner .brand-image. */
+    width: 100%;
+
+    /* border-radius: 10px -> Cantos arredondados de 10 pixels. */
+    border-radius: 10px;
+
+    /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) -> Sombra: 0px horizontal, 4px vertical, 15px de desfoque, preto com 10% de opacidade. */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Cartões de Valores (Sustentabilidade, Qualidade, etc.) */
+/* ".values-grid" seleciona elementos com class="values-grid". */
+.values-grid {
+    /* display: grid -> Ativa o CSS Grid. */
+    display: grid;
+
+    /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) -> Colunas automáticas com mínimo de 250px e máximo de 1 fração (1fr) do espaço disponível. */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    /* gap: 30px -> 30px de espaço entre os itens da grade. */
+    gap: 30px;
+}
+
+/* ".value-card" seleciona elementos com class="value-card". */
+.value-card {
+    /* background-color: #fff -> Fundo branco. */
+    background-color: #fff;
+
+    /* padding: 30px -> 30px de espaçamento interno em todos os lados. */
+    padding: 30px;
+
+    /* border-radius: 8px -> Cantos arredondados de 8 pixels. */
+    border-radius: 8px;
+
+    /* border: 1px solid #eee -> Borda de 1 pixel, sólida ("solid"), cor cinza muito clara (#eeeeee). */
+    border: 1px solid #eee;
+
+    /* text-align: center -> Centraliza o conteúdo dentro do cartão. */
+    text-align: center;
+}
+
+/* ".value-card h3" seleciona o <h3> dentro de .value-card. */
+.value-card h3 {
+    /* font-size: 20px -> Tamanho de fonte de 20 pixels. */
+    font-size: 20px;
+
+    /* margin-bottom: 12px -> 12px de margem externa ABAIXO do <h3>. */
+    margin-bottom: 12px;
+
+    /* color: #111 -> Cor quase preta. */
+    color: #111;
+}
+
+/* ".value-card p" seleciona o <p> dentro de .value-card. */
+.value-card p {
+    /* color: #666 -> Cinza (#666666). */
+    color: #666;
+
+    /* font-size: 14px -> Tamanho de fonte de 14 pixels. */
+    font-size: 14px;
+
+    /* line-height: 1.5 -> Altura de linha de 1,5 vezes o tamanho da fonte. */
+    line-height: 1.5;
+}
+
+/* Responsividade para telemóveis */
+/* @media (max-width: 768px) -> Regra condicional: aplica-se apenas quando a largura da tela/janela for até 768 pixels. */
+@media (max-width: 768px) {
+    /* ".brand-container" dentro da media query de até 768px. */
+    .brand-container {
+        /* flex-direction: column -> Muda a direção do Flexbox de linha para COLUNA (empilha os itens verticalmente em telas menores). */
+        flex-direction: column;
+
+        /* gap: 30px -> Espaçamento de 30px entre os itens empilhados. */
+        gap: 30px;
+    }
+}/* BANNER DA PÁGINA DE PRODUTOS */
+/* ".catalog-hero" seleciona elementos com class="catalog-hero". */
+.catalog-hero {
+    /* background-color: #111 -> Fundo quase preto. */
+    background-color: #111;
+
+    /* color: #fff -> Texto branco. */
+    color: #fff;
+
+    /* text-align: center -> Centraliza o texto horizontalmente. */
+    text-align: center;
+
+    /* padding: 70px 20px -> 70px de espaçamento interno vertical e 20px horizontal. */
+    padding: 70px 20px;
+}
+
+/* ".catalog-hero h1" seleciona o <h1> dentro de .catalog-hero. */
+.catalog-hero h1 {
+    /* font-size: 38px -> Tamanho de fonte de 38 pixels. */
+    font-size: 38px;
+
+    /* margin-bottom: 10px -> 10px de margem externa ABAIXO do <h1>. */
+    margin-bottom: 10px;
+}
+
+/* ".catalog-hero p" seleciona o <p> dentro de .catalog-hero. */
+.catalog-hero p {
+    /* font-size: 16px -> Tamanho de fonte de 16 pixels. */
+    font-size: 16px;
+
+    /* color: #ccc -> Cinza claro (#cccccc). */
+    color: #ccc;
+}
+
+/* ".catalog-section" seleciona elementos com class="catalog-section". */
+.catalog-section {
+    /* max-width: 1200px -> Largura máxima de 1200 pixels. */
+    max-width: 1200px;
+
+    /* margin: 0 auto -> 0 em cima/baixo e "auto" nas laterais para centralizar o bloco horizontalmente. */
+    margin: 0 auto;
+
+    /* padding: 60px 20px -> 60px de espaçamento interno vertical e 20px horizontal. */
+    padding: 60px 20px;
+}
